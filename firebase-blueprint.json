@@ -1,0 +1,133 @@
+{
+  "entities": {
+    "VisaOrder": {
+      "title": "VisaOrder",
+      "description": "Visa application order submitted by a customer for Mr Joker Visa Services",
+      "type": "object",
+      "properties": {
+        "id": {
+          "type": "string",
+          "description": "Unique order identifier"
+        },
+        "deviceId": {
+          "type": "string",
+          "description": "Browser device ID for persistent tracking without requiring login"
+        },
+        "applicantName": {
+          "type": "string",
+          "description": "Full name of the applicant as shown on passport"
+        },
+        "phone": {
+          "type": "string",
+          "description": "Contact telephone or WhatsApp number with country code"
+        },
+        "phoneCountryCode": {
+          "type": "string",
+          "description": "Country code for the dial number"
+        },
+        "email": {
+          "type": "string",
+          "description": "Email address for notifications and confirmations"
+        },
+        "age": {
+          "type": "number",
+          "description": "Age of the applicant"
+        },
+        "priceQar": {
+          "type": "number",
+          "description": "Calculated fee in Qatari Riyal based on applicant age"
+        },
+        "nationality": {
+          "type": "string",
+          "description": "Nationality of the applicant"
+        },
+        "countryOfResidence": {
+          "type": "string",
+          "description": "Country where the applicant currently resides"
+        },
+        "destinationId": {
+          "type": "string",
+          "description": "Identifier of the destination country"
+        },
+        "destinationNameEn": {
+          "type": "string",
+          "description": "Destination country name in English"
+        },
+        "destinationNameAr": {
+          "type": "string",
+          "description": "Destination country name in Arabic"
+        },
+        "destinationFlag": {
+          "type": "string",
+          "description": "Flag emoji of the destination country"
+        },
+        "entryTypeEn": {
+          "type": "string",
+          "description": "Type of visa applied for in English"
+        },
+        "entryTypeAr": {
+          "type": "string",
+          "description": "Type of visa applied for in Arabic"
+        },
+        "passportDoc": {
+          "type": "string",
+          "description": "Uploaded passport bio page document"
+        },
+        "qidDoc": {
+          "type": "string",
+          "description": "Uploaded Qatar ID or Residence permit document"
+        },
+        "photoDoc": {
+          "type": "string",
+          "description": "Uploaded personal biometric photograph"
+        },
+        "paymentReceiptDoc": {
+          "type": "string",
+          "description": "Screenshot of the accepted/sent Fawran payment to 224515"
+        },
+        "status": {
+          "type": "string",
+          "description": "Current status of the visa order: pending, processing, or approved",
+          "enum": ["pending", "processing", "approved"]
+        },
+        "visaDoc": {
+          "type": "string",
+          "description": "Official issued visa document or data uploaded by staff"
+        },
+        "visaNumber": {
+          "type": "string",
+          "description": "Assigned visa reference number"
+        },
+        "staffNotes": {
+          "type": "string",
+          "description": "Notes from the visa processing team"
+        },
+        "createdAt": {
+          "type": "string",
+          "description": "Timestamp when the application was created"
+        },
+        "updatedAt": {
+          "type": "string",
+          "description": "Timestamp when the application was last updated"
+        }
+      },
+      "required": [
+        "applicantName",
+        "phone",
+        "age",
+        "priceQar",
+        "nationality",
+        "countryOfResidence",
+        "destinationId",
+        "status",
+        "createdAt"
+      ]
+    }
+  },
+  "firestore": {
+    "/orders/{orderId}": {
+      "schema": "VisaOrder",
+      "description": "Collection of all submitted visa application orders and their real-time fulfillment statuses"
+    }
+  }
+}

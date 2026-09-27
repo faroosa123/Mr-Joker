@@ -1,0 +1,8 @@
+{
+  "name": "Mr Joker Visa Services",
+  "description": "Modern visa application platform featuring streamlined document submission, real-time status tracking, automated notifications, and secure payment processing.",
+  "requestFramePermissions": [],
+  "majorCapabilities": [
+    "MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"
+  ]
+}
