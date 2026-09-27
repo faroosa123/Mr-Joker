@@ -299,7 +299,13 @@ export const LandingView: React.FC<LandingViewProps> = ({
                   <div className="w-8 h-8 rounded-[10px] bg-slate-100 flex items-center justify-center shrink-0">
                     <Phone className="w-4 h-4 text-slate-900" />
                   </div>
-                  <span dir="ltr">{COMPANY_DETAILS.phone}</span>
+                  <a
+                    href="tel:+97433301048"
+                    dir="ltr"
+                    className="font-bold text-sm tracking-normal text-slate-900 hover:text-emerald-700 transition-colors inline-block"
+                  >
+                    +974 3330 1048
+                  </a>
                 </div>
                 <div className="flex items-center gap-3">
                   <div className="w-8 h-8 rounded-[10px] bg-slate-100 flex items-center justify-center shrink-0">
@@ -348,7 +354,11 @@ export const LandingView: React.FC<LandingViewProps> = ({
                   {isAr ? COMPANY_DETAILS.nameAr : COMPANY_DETAILS.nameEn}
                 </div>
                 <div className="text-slate-500 mt-0.5">
-                  {isAr ? 'إزدان مول الغرافة، قطر' : 'Ezdan Mall Al Gharafa, Qatar'} • {COMPANY_DETAILS.phone}
+                  <span>{isAr ? 'إزدان مول الغرافة، قطر' : 'Ezdan Mall Al Gharafa, Qatar'}</span>
+                  <span className="mx-1.5">•</span>
+                  <span dir="ltr" className="font-bold text-slate-700 inline-block">
+                    +974 3330 1048
+                  </span>
                 </div>
               </div>
             </div>
