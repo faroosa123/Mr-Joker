@@ -26,7 +26,7 @@ export const LanguageEntryModal: React.FC<LanguageEntryModalProps> = ({ onSelect
           <h1 className="text-2xl font-extrabold text-slate-950 tracking-tight">
             {COMPANY_DETAILS.nameEn}
           </h1>
-          <p className="text-slate-800 text-lg font-bold mt-1" dir="rtl">
+          <p className="text-slate-800 text-lg font-bold mt-1 font-arabic" dir="rtl">
             {COMPANY_DETAILS.nameAr}
           </p>
           <div className="inline-flex items-center justify-center gap-1.5 text-xs text-slate-500 mt-2.5 px-3 py-1.5 bg-slate-50 border border-slate-200 rounded-[14px]">
@@ -40,12 +40,12 @@ export const LanguageEntryModal: React.FC<LanguageEntryModalProps> = ({ onSelect
           <p className="text-sm font-bold text-slate-800">
             Please choose your language to continue
           </p>
-          <p className="text-xs text-slate-500 mt-0.5" dir="rtl">
-            يرجى اختيار لغة التصفح للمتابعة إلى بوابة التأشيرات
+          <p className="text-xs text-slate-500 mt-0.5 font-arabic" dir="rtl">
+            يرجى اختيار لغة التصفح للمتابعة
           </p>
         </div>
 
-        {/* Language Selection Buttons - Curvy Squircle */}
+        {/* Language Selection Buttons */}
         <div className="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
           <button
             type="button"
@@ -81,10 +81,10 @@ export const LanguageEntryModal: React.FC<LanguageEntryModalProps> = ({ onSelect
           </button>
         </div>
 
-        {/* Browser notification alert reminder */}
+        {/* Notification reminder */}
         <div className="mt-7 pt-4 border-t border-slate-100 flex items-center justify-center gap-2 text-xs text-slate-500 text-center">
           <Bell className="w-3.5 h-3.5 text-slate-700 shrink-0" />
-          <span>Real-time visa updates will be delivered directly to your device</span>
+          <span>إشعارات فورية مباشرة لحالة الطلبات والتأشيرات</span>
         </div>
       </div>
     </div>

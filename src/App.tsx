@@ -4,6 +4,7 @@ import { LanguageEntryModal } from './components/LanguageEntryModal';
 import { LandingView } from './components/LandingView';
 import { DestinationsView } from './components/DestinationsView';
 import { ApplicationView } from './components/ApplicationView';
+import { HotelBookingView } from './components/HotelBookingView';
 import { OrdersView } from './components/OrdersView';
 import { StaffPortalView } from './components/StaffPortalView';
 import { ALL_COUNTRIES, CountryData, getCountryByCode } from './data/countries';
@@ -43,8 +44,8 @@ export default function App() {
     }
   });
 
-  // Current view: 'home' | 'destinations' | 'application' | 'orders' | 'staff'
-  const [activeView, setActiveView] = useState<'home' | 'destinations' | 'application' | 'orders' | 'staff'>('home');
+  // Current view: 'home' | 'destinations' | 'application' | 'hotel' | 'orders' | 'staff'
+  const [activeView, setActiveView] = useState<'home' | 'destinations' | 'application' | 'hotel' | 'orders' | 'staff'>('home');
   const [selectedCountry, setSelectedCountry] = useState<CountryData>(() => getCountryByCode('SA'));
 
   // Orders count and live alert toast
@@ -119,19 +120,24 @@ export default function App() {
           const prevStatus = prevStatusMapRef.current.get(doc.id);
           if (prevStatus && prevStatus !== 'approved' && data.status === 'approved') {
             playAudioNotification('visa');
+            const isHotel = data.orderType === 'hotel';
             sendBrowserNotification(
-              isAr ? 'تم إصدار تأشيرتك بنجاح! 🎉' : 'Your Visa Has Been Issued! 🎉',
-              isAr
-                ? `أصدر مكتب مستر جوكر تأشيرة ${data.destinationNameAr || 'السفر'}. انقر هنا للتحميل المباشر.`
-                : `Mr Joker Office has officially issued your ${data.destinationNameEn || 'travel'} visa. Click to download.`
+              isHotel
+                ? (isAr ? 'تم تأكيد حجز الفندق بنجاح! 🎉' : 'Hotel Booking Confirmed! 🎉')
+                : (isAr ? 'تم إصدار تأشيرتك بنجاح! 🎉' : 'Your Visa Has Been Issued! 🎉'),
+              isHotel
+                ? (isAr ? `تم تأكيد حجز فندق (${data.destinationNameAr || 'الفندق'}) برقم ${data.hotelConfirmationNumber || 'معتمد'}.` : `Your hotel booking for ${data.destinationNameEn || 'Hotel'} is confirmed.`)
+                : (isAr ? `أصدر مكتب مستر جوكر تأشيرة ${data.destinationNameAr || 'السفر'}. انقر هنا للتحميل المباشر.` : `Mr Joker Office has officially issued your ${data.destinationNameEn || 'travel'} visa. Click to download.`)
             );
 
             setLiveToast({
               orderId: doc.id,
-              title: isAr ? 'تم إصدار التأشيرة بنجاح!' : 'Your Visa is Ready for Download!',
-              message: isAr
-                ? `تمت الموافقة وإصدار تأشيرة ${data.destinationNameAr || ''} برقم ${data.visaNumber || 'معتمد'}.`
-                : `Your visa for ${data.destinationNameEn || 'Destination'} is approved with #${data.visaNumber || 'Verified'}.`,
+              title: isHotel
+                ? (isAr ? 'تم تأكيد حجز الفندق!' : 'Hotel Reservation Confirmed!')
+                : (isAr ? 'تم إصدار التأشيرة بنجاح!' : 'Your Visa is Ready for Download!'),
+              message: isHotel
+                ? (isAr ? `تم تأكيد حجز ${data.destinationNameAr || ''} برقم مرجعي #${data.hotelConfirmationNumber || data.id.slice(0, 8)}.` : `Your reservation for ${data.destinationNameEn || 'Hotel'} is confirmed #${data.hotelConfirmationNumber || data.id.slice(0, 8)}.`)
+                : (isAr ? `تمت الموافقة وإصدار تأشيرة ${data.destinationNameAr || ''} برقم ${data.visaNumber || 'معتمد'}.` : `Your visa for ${data.destinationNameEn || 'Destination'} is approved with #${data.visaNumber || 'Verified'}.`),
               order: { id: doc.id, ...data },
             });
           }
@@ -190,6 +196,23 @@ export default function App() {
               setActiveView('orders');
               window.scrollTo({ top: 0, behavior: 'smooth' });
             }}
+            onStartRequest={() => {
+              const el = document.getElementById('choose-service');
+              if (el) {
+                el.scrollIntoView({ behavior: 'smooth' });
+              } else {
+                setActiveView('destinations');
+                window.scrollTo({ top: 0, behavior: 'smooth' });
+              }
+            }}
+            onSelectService={(service) => {
+              if (service === 'visa') {
+                setActiveView('destinations');
+              } else if (service === 'hotel') {
+                setActiveView('hotel');
+              }
+              window.scrollTo({ top: 0, behavior: 'smooth' });
+            }}
           />
         )}
 
@@ -198,6 +221,21 @@ export default function App() {
             lang={lang}
             onSelectCountry={handleSelectCountry}
             onBackToHome={() => {
+              setActiveView('home');
+              window.scrollTo({ top: 0, behavior: 'smooth' });
+            }}
+          />
+        )}
+
+        {activeView === 'hotel' && (
+          <HotelBookingView
+            lang={lang}
+            deviceId={deviceId}
+            onSuccess={(orderId) => {
+              setActiveView('orders');
+              window.scrollTo({ top: 0, behavior: 'smooth' });
+            }}
+            onBack={() => {
               setActiveView('home');
               window.scrollTo({ top: 0, behavior: 'smooth' });
             }}
@@ -242,7 +280,7 @@ export default function App() {
         )}
       </main>
 
-      {/* 4. Live Floating Toast for Instant Visa Delivery - Curvy Squircle */}
+      {/* 4. Live Floating Toast for Instant Delivery */}
       {liveToast && (
         <div className="fixed bottom-6 right-6 rtl:right-auto rtl:left-6 z-50 max-w-sm w-full bg-white border-2 border-emerald-500 rounded-[24px] p-5 shadow-2xl text-slate-900 animate-bounce-once">
           <div className="flex items-start justify-between gap-3">
@@ -255,24 +293,26 @@ export default function App() {
                 <div className="text-xs text-slate-600 mt-0.5 font-medium">{liveToast.message}</div>
 
                 <div className="flex items-center gap-2 mt-3.5">
-                  <button
-                    type="button"
-                    onClick={() => {
-                      if (liveToast.order.visaDoc) {
-                        const link = document.createElement('a');
-                        link.href = liveToast.order.visaDoc;
-                        link.download = `MrJoker_Visa_${liveToast.order.id.slice(0, 6)}.png`;
-                        link.click();
-                      } else {
-                        downloadOfficialVisaCertificate(liveToast.order);
-                      }
-                      setLiveToast(null);
-                    }}
-                    className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-[14px] bg-emerald-600 hover:bg-emerald-700 text-white font-black text-xs cursor-pointer shadow-xs active:scale-[0.98]"
-                  >
-                    <Download className="w-3.5 h-3.5" />
-                    <span>{isAr ? 'تحميل التأشيرة' : 'Download Visa'}</span>
-                  </button>
+                  {liveToast.order.orderType !== 'hotel' && (
+                    <button
+                      type="button"
+                      onClick={() => {
+                        if (liveToast.order.visaDoc) {
+                          const link = document.createElement('a');
+                          link.href = liveToast.order.visaDoc;
+                          link.download = `MrJoker_Visa_${liveToast.order.id.slice(0, 6)}.png`;
+                          link.click();
+                        } else {
+                          downloadOfficialVisaCertificate(liveToast.order);
+                        }
+                        setLiveToast(null);
+                      }}
+                      className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-[14px] bg-emerald-600 hover:bg-emerald-700 text-white font-black text-xs cursor-pointer shadow-xs active:scale-[0.98]"
+                    >
+                      <Download className="w-3.5 h-3.5" />
+                      <span>{isAr ? 'تحميل التأشيرة' : 'Download Visa'}</span>
+                    </button>
+                  )}
 
                   <button
                     type="button"

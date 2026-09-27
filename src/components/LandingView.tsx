@@ -9,12 +9,11 @@ import {
   MapPin,
   Phone,
   FileCheck,
-  Lock,
   CheckCircle2,
   FileText,
   Globe2,
   Star,
-  Compass,
+  Hotel,
 } from 'lucide-react';
 
 interface LandingViewProps {
@@ -23,6 +22,8 @@ interface LandingViewProps {
   onOpenDestinations: () => void;
   onOpenStaffPortal: () => void;
   onOpenOrders: () => void;
+  onStartRequest: () => void;
+  onSelectService: (service: 'visa' | 'hotel') => void;
 }
 
 export const LandingView: React.FC<LandingViewProps> = ({
@@ -31,6 +32,8 @@ export const LandingView: React.FC<LandingViewProps> = ({
   onOpenDestinations,
   onOpenStaffPortal,
   onOpenOrders,
+  onStartRequest,
+  onSelectService,
 }) => {
   const isAr = lang === 'ar';
 
@@ -43,78 +46,76 @@ export const LandingView: React.FC<LandingViewProps> = ({
   }, []);
 
   return (
-    <div className="space-y-16 bg-slate-50/60">
-      {/* Hero Section - Clean, High-End Minimalist Editorial (No Gradients, No Floating Elements) */}
-      <section className="bg-white border-b border-slate-200/80 pt-14 pb-16 md:pt-18 md:pb-20 px-4 sm:px-6 lg:px-8">
+    <div className="space-y-12 sm:space-y-16 bg-slate-50/60 pb-16">
+      {/* Hero Section */}
+      <section className="bg-white border-b border-slate-200/80 pt-10 pb-12 sm:pt-16 sm:pb-18 px-4 sm:px-6 lg:px-8">
         <div className="max-w-4xl mx-auto text-center">
-          {/* Trust Location Kicker - Clean unboxed typography */}
-          <div className="flex items-center justify-center gap-2 text-xs font-bold text-slate-600 mb-5">
-            <ShieldCheck className="w-4 h-4 text-emerald-600 shrink-0" />
+          {/* Trust Location Kicker */}
+          <div className="flex items-center justify-center gap-2 text-xs font-bold text-slate-600 mb-4">
+            <ShieldCheck className="w-4 h-4 text-[#e2232b] shrink-0" />
             <span>
               {isAr
-                ? 'مكتب تأشيرات معتمد — إزدان مول الغرافة، قطر'
-                : 'Authorized Visa Office — Ezdan Mall Al Gharafa, Qatar'}
+                ? 'مكتب تأشيرات وحجوزات معتمد — إزدان مول الغرافة، قطر'
+                : 'Authorized Visa & Travel Services — Ezdan Mall Al Gharafa, Qatar'}
             </span>
           </div>
 
-          {/* Headline - Pure Solid Slate Black Typography (No Gradients) */}
+          {/* Headline */}
           <h1 className="text-3xl sm:text-5xl lg:text-6xl font-black text-slate-950 tracking-tight leading-[1.15] mb-5">
             {isAr ? (
               <>
-                خدمات تأشيرات السفر المعتمدة{' '}
+                خدمات تأشيرات السفر والحجوزات{' '}
                 <span className="text-slate-700 block sm:inline">
                   إنجاز مضمون خلال 1–3 أيام عمل
                 </span>
               </>
             ) : (
               <>
-                Express Visa Services Worldwide{' '}
+                From anywhere in the world,{' '}
                 <span className="text-slate-700 block sm:inline">
-                  Guaranteed in 1–3 Business Days
+                  to your next destination
                 </span>
               </>
             )}
           </h1>
 
-          <p className="text-sm sm:text-base md:text-lg text-slate-600 max-w-2xl mx-auto mb-9 font-normal leading-relaxed">
+          <p className="text-sm sm:text-base md:text-lg text-slate-600 max-w-2xl mx-auto mb-8 font-normal leading-relaxed">
             {isAr
-              ? 'مكتب مستر جوكر في إزدان مول الغرافة يقدّم خدمات استخراج التأشيرات الإلكترونية والسياحية وتجهيز ملفات السفارات لكافة دول العالم باحترافية وسرعة فائقة.'
-              : 'Mr Joker Visa Services at Ezdan Mall Al Gharafa provides verified e-visas, tourist clearances, and embassy processing for all world destinations.'}
+              ? 'اختر خدمتك، وقدّم طلبك بكل سهولة، وتواصل مع فريق مكتب مستر جوكر في إزدان مول الغرافة لاستخراج تأشيرات السفر وحجوزات الفنادق بأفضل الأسعار.'
+              : 'Choose your service, submit your request, and connect with our expert team easily for instant visas and premier hotel reservations.'}
           </p>
 
-          {/* Core Guarantees - Clean Solid Minimal Containers (No Turnaround Wording, No Gradients) */}
-          <div className="grid grid-cols-1 sm:grid-cols-3 gap-3 max-w-3xl mx-auto mb-10 text-xs text-slate-800 font-extrabold">
+          {/* Core Guarantees */}
+          <div className="grid grid-cols-1 sm:grid-cols-3 gap-3 max-w-3xl mx-auto mb-8 text-xs text-slate-800 font-extrabold">
             <div className="flex items-center justify-center gap-2.5 bg-slate-50 border border-slate-200/90 px-4 py-3 rounded-[16px]">
               <Clock className="w-4 h-4 text-slate-900 shrink-0" />
-              <span>{isAr ? 'إنجاز خلال 1–3 أيام عمل' : '1–3 Business Days'}</span>
+              <span>{isAr ? 'إنجاز التأشيرات 1–3 أيام عمل' : '1–3 Days Visa Processing'}</span>
             </div>
             <div className="flex items-center justify-center gap-2.5 bg-slate-50 border border-slate-200/90 px-4 py-3 rounded-[16px]">
-              <CheckCircle2 className="w-4 h-4 text-emerald-600 shrink-0" />
+              <CheckCircle2 className="w-4 h-4 text-[#e2232b] shrink-0" />
               <span>{isAr ? 'ضمان القبول والتدقيق الفوري' : '100% Application Verification'}</span>
             </div>
             <div className="flex items-center justify-center gap-2.5 bg-slate-50 border border-slate-200/90 px-4 py-3 rounded-[16px]">
-              <FileCheck className="w-4 h-4 text-slate-900 shrink-0" />
-              <span>{isAr ? 'حفظ وتنزيل دائم للتأشيرات' : 'Permanent Visa Re-Download'}</span>
+              <Hotel className="w-4 h-4 text-slate-900 shrink-0" />
+              <span>{isAr ? 'أفضل عروض الفنادق العالمية' : 'Best Global Hotel Rates'}</span>
             </div>
           </div>
 
-          {/* Primary Actions */}
+          {/* Primary Action Buttons: Start Your Request (Hero CTA with Brand Red #e2232b) */}
           <div className="flex flex-col sm:flex-row items-center justify-center gap-3">
-            <a
-              href="#popular-destinations"
-              className="w-full sm:w-auto px-7 py-3.5 rounded-[18px] bg-slate-950 hover:bg-slate-800 text-white font-black text-xs uppercase tracking-wider transition-colors cursor-pointer text-center flex items-center justify-center gap-2"
+            <button
+              type="button"
+              onClick={onStartRequest}
+              className="w-full sm:w-auto px-8 py-4 rounded-[20px] bg-[#e2232b] hover:bg-[#c81920] text-white font-black text-sm uppercase tracking-wider transition-all cursor-pointer text-center flex items-center justify-center gap-2.5 shadow-md active:scale-[0.98]"
             >
-              <Compass className="w-4 h-4" />
-              <span>
-                {isAr
-                  ? 'استعراض الوجهات الأكثر طلباً'
-                  : 'Browse Popular Destinations'}
-              </span>
-            </a>
+              <span>{isAr ? 'ابدأ طلبك الآن' : 'Start Your Request'}</span>
+              <ArrowRight className="w-4 h-4 rtl:rotate-180" />
+            </button>
+
             <button
               type="button"
               onClick={onOpenOrders}
-              className="w-full sm:w-auto px-7 py-3.5 rounded-[18px] bg-white hover:bg-slate-50 border border-slate-300 text-slate-800 font-black text-xs uppercase tracking-wider transition-colors cursor-pointer flex items-center justify-center gap-2"
+              className="w-full sm:w-auto px-7 py-4 rounded-[20px] bg-white hover:bg-slate-50 border-2 border-slate-200 text-slate-800 font-bold text-xs uppercase tracking-wider transition-colors cursor-pointer flex items-center justify-center gap-2"
             >
               <FileText className="w-4 h-4 text-slate-600" />
               <span>{isAr ? 'متابعة طلباتي السابقة' : 'Track My Orders'}</span>
@@ -123,11 +124,81 @@ export const LandingView: React.FC<LandingViewProps> = ({
         </div>
       </section>
 
-      {/* 4-LEVEL APPLICATION PROCESS - Clean Human Editorial (NO "Al Safwa", NO Gradients, NO Code Prefixes) */}
+      {/* CHOOSE YOUR SERVICE SECTION */}
+      <section id="choose-service" className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div className="bg-white border-2 border-slate-100 rounded-[32px] p-6 sm:p-8 shadow-sm">
+          <div className="mb-6">
+            <h2 className="text-xl sm:text-2xl font-black text-slate-950 tracking-tight">
+              {isAr ? 'اختر نوع الخدمة' : 'Choose your service'}
+            </h2>
+            <p className="text-xs sm:text-sm text-slate-500 font-medium mt-1">
+              {isAr
+                ? 'حدد الخدمة المطلوبة للمتابعة فوراً مع مكتب مستر جوكر'
+                : 'Select the service you require to submit your application immediately'}
+            </p>
+          </div>
+
+          <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+            {/* Service 1: Visas (تأشيرات) */}
+            <button
+              type="button"
+              onClick={() => onSelectService('visa')}
+              className="flex items-center gap-4 p-5 sm:p-6 rounded-[24px] border-2 border-slate-200/90 hover:border-slate-950 bg-slate-50/50 hover:bg-white transition-all cursor-pointer group text-left rtl:text-right shadow-2xs active:scale-[0.99]"
+            >
+              <div className="w-14 h-14 rounded-[18px] bg-slate-950 text-white flex items-center justify-center shrink-0 group-hover:scale-105 transition-transform shadow-xs">
+                <FileCheck className="w-7 h-7" />
+              </div>
+              <div className="min-w-0 flex-1">
+                <div className="flex items-center justify-between gap-2">
+                  <h3 className="font-black text-slate-950 text-lg sm:text-xl group-hover:text-black transition-colors">
+                    {isAr ? 'تأشيرات السفر' : 'Visas'}
+                  </h3>
+                  <span className="px-2.5 py-1 rounded-[10px] bg-slate-200 text-slate-800 text-[11px] font-black shrink-0">
+                    {isAr ? 'إصدار فوري' : 'Express'}
+                  </span>
+                </div>
+                <p className="text-xs font-semibold text-slate-500 mt-1 leading-relaxed">
+                  {isAr
+                    ? 'استخراج التأشيرات الإلكترونية والسياحية وتجهيز ملفات السفارات لكافة دول العالم.'
+                    : 'Fast electronic tourist & visit visas for all global destinations.'}
+                </p>
+              </div>
+            </button>
+
+            {/* Service 2: Hotels (فنادق) with Brand Red Color */}
+            <button
+              type="button"
+              onClick={() => onSelectService('hotel')}
+              className="flex items-center gap-4 p-5 sm:p-6 rounded-[24px] border-2 border-slate-200/90 hover:border-[#e2232b] bg-slate-50/50 hover:bg-white transition-all cursor-pointer group text-left rtl:text-right shadow-2xs active:scale-[0.99]"
+            >
+              <div className="w-14 h-14 rounded-[18px] bg-[#e2232b] text-white flex items-center justify-center shrink-0 group-hover:scale-105 transition-transform shadow-xs">
+                <Hotel className="w-7 h-7" />
+              </div>
+              <div className="min-w-0 flex-1">
+                <div className="flex items-center justify-between gap-2">
+                  <h3 className="font-black text-slate-950 text-lg sm:text-xl group-hover:text-[#e2232b] transition-colors">
+                    {isAr ? 'حجوزات الفنادق' : 'Hotels'}
+                  </h3>
+                  <span className="px-2.5 py-1 rounded-[10px] bg-red-50 border border-red-100 text-[#e2232b] text-[11px] font-black shrink-0">
+                    {isAr ? 'أفضل الأسعار' : 'Best Rates'}
+                  </span>
+                </div>
+                <p className="text-xs font-semibold text-slate-500 mt-1 leading-relaxed">
+                  {isAr
+                    ? 'حجوزات فندقية عالمية معتمدة بأفضل الأسعار المباشرة ومتابعة فورية مع الفندق.'
+                    : 'Personalized global hotel reservations, luxury suites & discounted rates.'}
+                </p>
+              </div>
+            </button>
+          </div>
+        </div>
+      </section>
+
+      {/* 4-LEVEL APPLICATION PROCESS FOR VISAS */}
       <section className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="text-center mb-8">
           <span className="text-xs font-black uppercase tracking-widest text-slate-400 mb-1 block">
-            {isAr ? 'آلية التقديم المعتمدة' : 'Official Application Process'}
+            {isAr ? 'آلية استخراج التأشيرات' : 'Official Visa Process'}
           </span>
           <h2 className="text-2xl sm:text-3xl font-black text-slate-950 tracking-tight">
             {isAr ? 'أربعة مستويات سريعة للحصول على تأشيرتك' : 'Four Simple Levels to Your Official Visa'}
@@ -140,7 +211,7 @@ export const LandingView: React.FC<LandingViewProps> = ({
               1
             </div>
             <h3 className="font-black text-slate-950 text-base mb-1.5">
-              {isAr ? 'المستوى 1: اختيار الوجهة' : 'Level 1: Choose Country'}
+              {isAr ? 'المستوى الأول: اختيار الوجهة' : 'Level 1: Choose Country'}
             </h3>
             <p className="text-xs text-slate-600 font-medium leading-relaxed">
               {isAr
@@ -154,7 +225,7 @@ export const LandingView: React.FC<LandingViewProps> = ({
               2
             </div>
             <h3 className="font-black text-slate-950 text-base mb-1.5">
-              {isAr ? 'المستوى 2: البيانات الشخصية' : 'Level 2: Personal Info'}
+              {isAr ? 'المستوى الثاني: البيانات الشخصية' : 'Level 2: Personal Info'}
             </h3>
             <p className="text-xs text-slate-600 font-medium leading-relaxed">
               {isAr
@@ -168,7 +239,7 @@ export const LandingView: React.FC<LandingViewProps> = ({
               3
             </div>
             <h3 className="font-black text-slate-950 text-base mb-1.5">
-              {isAr ? 'المستوى 3: رفع المستندات' : 'Level 3: Upload Docs'}
+              {isAr ? 'المستوى الثالث: رفع المستندات' : 'Level 3: Upload Docs'}
             </h3>
             <p className="text-xs text-slate-600 font-medium leading-relaxed">
               {isAr
@@ -182,7 +253,7 @@ export const LandingView: React.FC<LandingViewProps> = ({
               4
             </div>
             <h3 className="font-black text-slate-950 text-base mb-1.5">
-              {isAr ? 'المستوى 4: تأكيد الدفع' : 'Level 4: Payment Confirmation'}
+              {isAr ? 'المستوى الرابع: تأكيد الدفع' : 'Level 4: Payment Confirmation'}
             </h3>
             <p className="text-xs text-slate-600 font-medium leading-relaxed">
               {isAr
@@ -193,7 +264,7 @@ export const LandingView: React.FC<LandingViewProps> = ({
         </div>
       </section>
 
-      {/* POPULAR DESTINATIONS ONLY - Only ONE single button on the whole page to open All Destinations tab */}
+      {/* POPULAR DESTINATIONS GRID */}
       <section id="popular-destinations" className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="text-center mb-8">
           <div className="inline-flex items-center gap-2 text-xs font-black text-amber-600 uppercase tracking-widest mb-1">
@@ -244,7 +315,7 @@ export const LandingView: React.FC<LandingViewProps> = ({
                   type="button"
                   className="px-4 py-2 rounded-[12px] bg-slate-950 group-hover:bg-slate-800 text-white font-bold text-xs transition-colors cursor-pointer flex items-center gap-1.5"
                 >
-                  <span>{isAr ? 'تقديم طلب' : 'Apply'}</span>
+                  <span>{isAr ? 'تقديم طلب تأشيرة' : 'Apply Visa'}</span>
                   <ArrowRight className="w-3 h-3 rtl:rotate-180" />
                 </button>
               </div>
@@ -252,27 +323,22 @@ export const LandingView: React.FC<LandingViewProps> = ({
           ))}
         </div>
 
-        {/* The ONLY button on the landing page to open All Destinations tab */}
-        <div className="mt-8 text-center">
+        {/* View All Destinations Button */}
+        <div className="text-center mt-8">
           <button
             type="button"
             onClick={onOpenDestinations}
-            className="inline-flex items-center justify-center gap-2.5 px-8 py-4 rounded-[22px] bg-slate-950 hover:bg-slate-800 text-white font-black text-xs uppercase tracking-wider transition-all cursor-pointer shadow-xs active:scale-[0.98]"
+            className="px-8 py-3.5 rounded-[18px] bg-white hover:bg-slate-50 border-2 border-slate-200 text-slate-900 font-extrabold text-xs uppercase tracking-wider transition-all cursor-pointer inline-flex items-center gap-2 shadow-2xs active:scale-[0.98]"
           >
-            <Globe2 className="w-4 h-4" />
-            <span>
-              {isAr
-                ? `عرض جميع الوجهات والدول (${ALL_COUNTRIES.length} دولة)`
-                : `View All Destinations (${ALL_COUNTRIES.length} Countries)`}
-            </span>
-            <ArrowRight className="w-3.5 h-3.5 rtl:rotate-180" />
+            <Globe2 className="w-4 h-4 text-slate-700" />
+            <span>{isAr ? 'استعراض كافة الوجهات والدول (250+ دولة)' : 'View All Global Destinations (250+ Countries)'}</span>
           </button>
         </div>
       </section>
 
-      {/* OFFICE & TRUST SECTION */}
+      {/* CONTACT & LOCATION SECTION */}
       <section id="contact" className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div className="bg-white border border-slate-200 rounded-[28px] p-7 sm:p-10 shadow-2xs">
+        <div className="bg-white border border-slate-200/90 rounded-[28px] p-7 sm:p-10 shadow-2xs">
           <div className="grid grid-cols-1 lg:grid-cols-2 gap-8 items-center">
             <div>
               <div className="inline-flex items-center gap-2 text-xs font-black text-slate-500 uppercase tracking-widest mb-2">
@@ -282,18 +348,18 @@ export const LandingView: React.FC<LandingViewProps> = ({
               <h2 className="text-2xl sm:text-3xl font-black text-slate-950 tracking-tight mb-4">
                 {isAr ? 'مكتب مستر جوكر — إزدان مول الغرافة' : 'Mr Joker Office — Ezdan Mall Al Gharafa'}
               </h2>
-              <p className="text-sm text-slate-600 font-medium mb-6 leading-relaxed">
+              <p className="text-xs sm:text-sm text-slate-600 font-normal leading-relaxed mb-6">
                 {isAr
-                  ? 'نسعد بخدمتكم في فرعنا الرسمي بإزدان مول الغرافة في دولة قطر، أو إنجاز كافة معاملاتكم إلكترونياً واستلام تأشيراتكم مباشرة عبر الموقع.'
-                  : 'Visit our flagship branch at Ezdan Mall Al Gharafa, Qatar, or complete your visa applications online for instant delivery.'}
+                  ? 'يسرنا استقبالكم في فرعنا الرسمي بإزدان مول الغرافة، أو تقديم طلباتكم إلكترونياً على مدار الساعة مع دعم فوري عبر الواتساب.'
+                  : 'We welcome you at our official branch at Ezdan Mall Al Gharafa, or apply online 24/7 with instant WhatsApp support.'}
               </p>
 
-              <div className="space-y-3 text-xs sm:text-sm text-slate-800 font-bold">
+              <div className="space-y-3 text-xs font-bold text-slate-800">
                 <div className="flex items-center gap-3">
                   <div className="w-8 h-8 rounded-[10px] bg-slate-100 flex items-center justify-center shrink-0">
                     <MapPin className="w-4 h-4 text-slate-900" />
                   </div>
-                  <span>{isAr ? 'قطر، الغرافة — إزدان مول، الدور الأرضي' : 'Qatar, Al Gharafa — Ezdan Mall, Ground Level'}</span>
+                  <span>{isAr ? COMPANY_DETAILS.branchAr : COMPANY_DETAILS.branchEn}</span>
                 </div>
                 <div className="flex items-center gap-3">
                   <div className="w-8 h-8 rounded-[10px] bg-slate-100 flex items-center justify-center shrink-0">
@@ -302,7 +368,7 @@ export const LandingView: React.FC<LandingViewProps> = ({
                   <a
                     href="tel:+97433301048"
                     dir="ltr"
-                    className="font-bold text-sm tracking-normal text-slate-900 hover:text-emerald-700 transition-colors inline-block"
+                    className="font-bold text-sm tracking-normal text-slate-900 hover:text-[#e2232b] transition-colors inline-block"
                   >
                     +974 3330 1048
                   </a>
@@ -311,77 +377,83 @@ export const LandingView: React.FC<LandingViewProps> = ({
                   <div className="w-8 h-8 rounded-[10px] bg-slate-100 flex items-center justify-center shrink-0">
                     <Clock className="w-4 h-4 text-slate-900" />
                   </div>
-                  <span>{isAr ? 'السبت إلى الخميس: 9:00 ص – 10:00 م' : 'Sat – Thu: 9:00 AM – 10:00 PM'}</span>
+                  <span>
+                    {isAr
+                      ? 'السبت إلى الخميس: 9:00 ص – 10:00 م | الجمعة: 4:00 م – 10:00 م'
+                      : 'Sat – Thu: 9:00 AM – 10:00 PM | Fri: 4:00 PM – 10:00 PM'}
+                  </span>
                 </div>
               </div>
             </div>
 
-            <div className="bg-slate-50 border border-slate-200/90 rounded-[22px] p-6 sm:p-7">
-              <h3 className="text-base font-black text-slate-950 mb-3">
-                {isAr ? 'معايير جودة مستر جوكر' : 'Mr Joker Quality Guarantee'}
+            {/* Quick Action Box */}
+            <div className="bg-slate-50 border border-slate-200/90 rounded-[24px] p-6 sm:p-8 text-center">
+              <h3 className="text-lg font-black text-slate-950 mb-2">
+                {isAr ? 'هل تحتاج إلى استشارة أو مساعدة فورية؟' : 'Need Instant Assistance or Advice?'}
               </h3>
-              <ul className="space-y-3 text-xs sm:text-sm text-slate-700 font-medium">
-                <li className="flex items-center gap-2.5">
-                  <CheckCircle2 className="w-4 h-4 text-emerald-600 shrink-0" />
-                  <span>{isAr ? 'إصدار التأشيرة خلال 1–3 أيام عمل مضمونة 100%' : '1–3 business days guaranteed'}</span>
-                </li>
-                <li className="flex items-center gap-2.5">
-                  <CheckCircle2 className="w-4 h-4 text-emerald-600 shrink-0" />
-                  <span>{isAr ? 'تدقيق وثائق السفر وصلاحية الجواز من قبل أخصائيين' : 'Specialist document pre-screening'}</span>
-                </li>
-                <li className="flex items-center gap-2.5">
-                  <CheckCircle2 className="w-4 h-4 text-emerald-600 shrink-0" />
-                  <span>{isAr ? 'إشعارات متزامنة وتنبيهات فورية على جهازك' : 'Live real-time status alerts to your device'}</span>
-                </li>
-                <li className="flex items-center gap-2.5">
-                  <CheckCircle2 className="w-4 h-4 text-emerald-600 shrink-0" />
-                  <span>{isAr ? 'حفظ دائم للتأشيرات وإمكانية إعادة التنزيل والطباعة' : 'Permanent visa repository for instant reprint'}</span>
-                </li>
-              </ul>
+              <p className="text-xs text-slate-600 font-medium mb-6">
+                {isAr
+                  ? 'فريق خدمة العملاء جاهز للإجابة على كافة استفساراتكم ومتابعة طلباتكم مباشرة.'
+                  : 'Our customer care team is available to assist with inquiries and live order tracking.'}
+              </p>
+              <div className="flex flex-col sm:flex-row items-center justify-center gap-3">
+                <a
+                  href={COMPANY_DETAILS.whatsappUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="w-full sm:w-auto px-6 py-3 rounded-[16px] bg-[#25D366] hover:bg-[#1ebd5b] text-white font-black text-xs uppercase tracking-wider transition-colors inline-flex items-center justify-center gap-2 cursor-pointer shadow-xs"
+                >
+                  <Phone className="w-3.5 h-3.5" />
+                  <span>{isAr ? 'محادثة واتساب فورية' : 'Chat on WhatsApp'}</span>
+                </a>
+                <button
+                  type="button"
+                  onClick={onOpenOrders}
+                  className="w-full sm:w-auto px-6 py-3 rounded-[16px] bg-white hover:bg-slate-100 border border-slate-300 text-slate-800 font-bold text-xs cursor-pointer transition-colors"
+                >
+                  {isAr ? 'الاستعلام عن طلب' : 'Inquire Order'}
+                </button>
+              </div>
             </div>
           </div>
         </div>
       </section>
 
-      {/* Footer with Staff Portal Entry (without passcode disclosure) - Sits cleanly at bottom */}
-      <footer className="border-t border-slate-200/80 pt-10 pb-10 bg-white text-slate-600 text-xs">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="flex flex-col sm:flex-row items-center justify-between gap-4">
-            <div className="flex items-center gap-3">
-              <MrJokerLogo className="w-9 h-9 shrink-0 drop-shadow-2xs" />
-              <div>
-                <div className="font-black text-slate-950 text-sm">
-                  {isAr ? COMPANY_DETAILS.nameAr : COMPANY_DETAILS.nameEn}
-                </div>
-                <div className="text-slate-500 mt-0.5">
-                  <span>{isAr ? 'إزدان مول الغرافة، قطر' : 'Ezdan Mall Al Gharafa, Qatar'}</span>
-                  <span className="mx-1.5">•</span>
-                  <a
-                    href="tel:+97433301048"
-                    dir="ltr"
-                    className="font-bold text-slate-700 hover:text-emerald-700 transition-colors inline-block"
-                  >
-                    +974 3330 1048
-                  </a>
-                </div>
+      {/* FOOTER */}
+      <footer className="border-t border-slate-200/80 pt-8 text-xs text-slate-500 font-medium">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col sm:flex-row items-center justify-between gap-4">
+          <div className="flex items-center gap-3">
+            <MrJokerLogo className="w-6 h-6" />
+            <div>
+              <div className="font-extrabold text-slate-900">
+                {isAr ? COMPANY_DETAILS.nameAr : COMPANY_DETAILS.nameEn}
               </div>
-            </div>
-
-            {/* Staff Portal Entry - Curvy Squircle */}
-            <div className="flex items-center gap-3">
-              <button
-                type="button"
-                onClick={onOpenStaffPortal}
-                className="flex items-center gap-1.5 px-4 py-2.5 rounded-[18px] bg-slate-100 hover:bg-slate-200 border border-slate-200 text-slate-800 hover:text-black font-black cursor-pointer transition-all shadow-2xs active:scale-[0.98]"
-              >
-                <Lock className="w-3.5 h-3.5 text-slate-500" />
-                <span>{isAr ? 'تسجيل دخول موظفي مستر جوكر' : 'Staff Login'}</span>
-              </button>
+              <div className="text-slate-500 mt-0.5">
+                <span>{isAr ? 'إزدان مول الغرافة، قطر' : 'Ezdan Mall Al Gharafa, Qatar'}</span>
+                <span className="mx-1.5">•</span>
+                <a
+                  href="tel:+97433301048"
+                  dir="ltr"
+                  className="font-bold text-slate-700 hover:text-[#e2232b] transition-colors inline-block"
+                >
+                  +974 3330 1048
+                </a>
+              </div>
             </div>
           </div>
 
-          <div className="text-center text-slate-400 mt-8 pt-6 border-t border-slate-100">
-            © {new Date().getFullYear()} {COMPANY_DETAILS.nameEn}. All rights reserved.
+          <div className="flex items-center gap-4">
+            <button
+              type="button"
+              onClick={onOpenStaffPortal}
+              className="text-slate-400 hover:text-slate-950 font-bold text-xs cursor-pointer transition-colors"
+            >
+              {isAr ? 'بوابة موظفي المكتب' : 'Staff Portal'}
+            </button>
+            <span>•</span>
+            <span>
+              © {new Date().getFullYear()} {isAr ? 'مستر جوكر لخدمات التأشيرات والسياحة' : 'Mr Joker Visa & Travel Services'}
+            </span>
           </div>
         </div>
       </footer>

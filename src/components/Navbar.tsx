@@ -6,8 +6,8 @@ import { FileText, Lock, Globe } from 'lucide-react';
 
 interface NavbarProps {
   lang: 'en' | 'ar';
-  activeView: 'home' | 'destinations' | 'application' | 'orders' | 'staff';
-  onChangeView: (view: 'home' | 'destinations' | 'application' | 'orders' | 'staff') => void;
+  activeView: 'home' | 'destinations' | 'application' | 'hotel' | 'orders' | 'staff';
+  onChangeView: (view: 'home' | 'destinations' | 'application' | 'hotel' | 'orders' | 'staff') => void;
   onToggleLang: () => void;
   orderCount: number;
 }
@@ -24,7 +24,7 @@ export const Navbar: React.FC<NavbarProps> = ({
   return (
     <header className="sticky top-0 z-40 bg-white/95 backdrop-blur-md border-b border-slate-100 shadow-[0_2px_15px_-3px_rgba(0,0,0,0.03)]">
       <div className="max-w-7xl mx-auto px-3 sm:px-6 lg:px-8 h-16 sm:h-20 flex items-center justify-between gap-2 sm:gap-4">
-        {/* Brand / Logo (Pure Logo, No Shape Box, Pristine Alignment) */}
+        {/* Brand / Logo */}
         <button
           type="button"
           onClick={() => onChangeView('home')}
@@ -41,7 +41,7 @@ export const Navbar: React.FC<NavbarProps> = ({
           </div>
         </button>
 
-        {/* Navigation Links - Curvy Squircle Pills (Desktop lg: 1024px+) */}
+        {/* Navigation Links (Desktop lg: 1024px+) - NO Visas or Hotels in navbar as instructed */}
         <nav className="hidden lg:flex items-center gap-1.5 p-1.5 bg-slate-100/80 rounded-[20px] border border-slate-200/60 text-xs font-bold text-slate-600">
           <button
             type="button"
@@ -78,9 +78,9 @@ export const Navbar: React.FC<NavbarProps> = ({
             }`}
           >
             <FileText className="w-3.5 h-3.5 text-slate-700" />
-            <span>{isAr ? 'طلباتي والتأشيرات' : 'My Orders'}</span>
+            <span>{isAr ? 'طلباتي' : 'My Orders'}</span>
             {orderCount > 0 && (
-              <span className="px-2 py-0.5 text-[10px] font-extrabold rounded-full bg-emerald-100 text-emerald-800">
+              <span className="px-2 py-0.5 text-[10px] font-extrabold rounded-full bg-red-100 text-red-700">
                 {orderCount}
               </span>
             )}
@@ -110,11 +110,11 @@ export const Navbar: React.FC<NavbarProps> = ({
             type="button"
             onClick={() => onChangeView('orders')}
             className="lg:hidden relative p-2.5 rounded-[18px] bg-slate-100 hover:bg-slate-200 border border-slate-200 text-slate-700 cursor-pointer transition-colors"
-            title="My Orders"
+            title={isAr ? 'طلباتي' : 'My Orders'}
           >
             <FileText className="w-4 h-4" />
             {orderCount > 0 && (
-              <span className="absolute -top-1 -right-1 w-4 h-4 rounded-full bg-emerald-600 text-white font-bold text-[10px] flex items-center justify-center">
+              <span className="absolute -top-1 -right-1 w-4 h-4 rounded-full bg-[#e2232b] text-white font-bold text-[10px] flex items-center justify-center">
                 {orderCount}
               </span>
             )}
@@ -158,12 +158,12 @@ export const Navbar: React.FC<NavbarProps> = ({
         </div>
       </div>
 
-      {/* Mobile & Tablet Sub-Navigation Bar - 10/10 Touch Experience across all Phones & Tablets (< 1024px) */}
-      <div className="lg:hidden border-t border-slate-100 bg-white/95 backdrop-blur-md px-3 sm:px-6 py-2 flex items-center justify-between sm:justify-center gap-1 sm:gap-3 overflow-x-auto scrollbar-none text-xs font-bold shadow-2xs">
+      {/* Mobile & Tablet Sub-Navigation Bar (< 1024px) */}
+      <div className="lg:hidden border-t border-slate-100 bg-white/95 backdrop-blur-md px-3 sm:px-6 py-2 flex items-center justify-between sm:justify-center gap-1 sm:gap-2 overflow-x-auto scrollbar-none text-xs font-bold shadow-2xs">
         <button
           type="button"
           onClick={() => onChangeView('home')}
-          className={`flex items-center gap-1 px-3 sm:px-4 py-2 rounded-[14px] cursor-pointer whitespace-nowrap transition-all ${
+          className={`flex items-center gap-1 px-3 py-2 rounded-[14px] cursor-pointer whitespace-nowrap transition-all ${
             activeView === 'home'
               ? 'bg-slate-950 text-white font-black shadow-xs'
               : 'text-slate-700 hover:bg-slate-100'
@@ -175,29 +175,29 @@ export const Navbar: React.FC<NavbarProps> = ({
         <button
           type="button"
           onClick={() => onChangeView('destinations')}
-          className={`flex items-center gap-1.5 px-3 sm:px-4 py-2 rounded-[14px] cursor-pointer whitespace-nowrap transition-all ${
+          className={`flex items-center gap-1 px-3 py-2 rounded-[14px] cursor-pointer whitespace-nowrap transition-all ${
             activeView === 'destinations'
               ? 'bg-slate-950 text-white font-black shadow-xs'
               : 'text-slate-700 hover:bg-slate-100'
           }`}
         >
           <Globe className="w-3.5 h-3.5" />
-          <span>{isAr ? 'كافة الوجهات' : 'All Destinations'}</span>
+          <span>{isAr ? 'جميع الوجهات' : 'Destinations'}</span>
         </button>
 
         <button
           type="button"
           onClick={() => onChangeView('orders')}
-          className={`flex items-center gap-1.5 px-3 sm:px-4 py-2 rounded-[14px] cursor-pointer whitespace-nowrap transition-all ${
+          className={`flex items-center gap-1 px-3 py-2 rounded-[14px] cursor-pointer whitespace-nowrap transition-all ${
             activeView === 'orders'
               ? 'bg-slate-950 text-white font-black shadow-xs'
               : 'text-slate-700 hover:bg-slate-100'
           }`}
         >
           <FileText className="w-3.5 h-3.5" />
-          <span>{isAr ? 'طلباتي والتأشيرات' : 'My Orders'}</span>
+          <span>{isAr ? 'طلباتي' : 'Orders'}</span>
           {orderCount > 0 && (
-            <span className="px-1.5 py-0.5 rounded-full bg-emerald-600 text-white text-[10px] font-black">
+            <span className="px-1.5 py-0.5 rounded-full bg-[#e2232b] text-white text-[10px] font-black">
               {orderCount}
             </span>
           )}

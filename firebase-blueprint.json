@@ -9,13 +9,18 @@
           "type": "string",
           "description": "Unique order identifier"
         },
+        "orderType": {
+          "type": "string",
+          "description": "Type of service requested: 'visa' or 'hotel'",
+          "enum": ["visa", "hotel"]
+        },
         "deviceId": {
           "type": "string",
           "description": "Browser device ID for persistent tracking without requiring login"
         },
         "applicantName": {
           "type": "string",
-          "description": "Full name of the applicant as shown on passport"
+          "description": "Full name of the applicant / customer"
         },
         "phone": {
           "type": "string",
@@ -29,37 +34,54 @@
           "type": "string",
           "description": "Email address for notifications and confirmations"
         },
-        "age": {
-          "type": "number",
-          "description": "Age of the applicant"
-        },
-        "priceQar": {
-          "type": "number",
-          "description": "Calculated fee in Qatari Riyal based on applicant age"
-        },
-        "nationality": {
-          "type": "string",
-          "description": "Nationality of the applicant"
-        },
         "countryOfResidence": {
           "type": "string",
           "description": "Country where the applicant currently resides"
         },
         "destinationId": {
           "type": "string",
-          "description": "Identifier of the destination country"
+          "description": "Identifier of the destination country or city"
         },
         "destinationNameEn": {
           "type": "string",
-          "description": "Destination country name in English"
+          "description": "Destination name in English"
         },
         "destinationNameAr": {
           "type": "string",
-          "description": "Destination country name in Arabic"
+          "description": "Destination name in Arabic"
         },
         "destinationFlag": {
           "type": "string",
           "description": "Flag emoji of the destination country"
+        },
+        "status": {
+          "type": "string",
+          "description": "Current status of the order: pending, processing, or approved",
+          "enum": ["pending", "processing", "approved"]
+        },
+        "staffNotes": {
+          "type": "string",
+          "description": "Notes from the operations processing team"
+        },
+        "createdAt": {
+          "type": "string",
+          "description": "Timestamp when the request was created"
+        },
+        "updatedAt": {
+          "type": "string",
+          "description": "Timestamp when the request was last updated"
+        },
+        "age": {
+          "type": "number",
+          "description": "Age of the applicant (for visas)"
+        },
+        "priceQar": {
+          "type": "number",
+          "description": "Calculated fee in QAR (for visas)"
+        },
+        "nationality": {
+          "type": "string",
+          "description": "Nationality of the applicant (for visas)"
         },
         "entryTypeEn": {
           "type": "string",
@@ -83,42 +105,56 @@
         },
         "paymentReceiptDoc": {
           "type": "string",
-          "description": "Screenshot of the accepted/sent Fawran payment to 224515"
-        },
-        "status": {
-          "type": "string",
-          "description": "Current status of the visa order: pending, processing, or approved",
-          "enum": ["pending", "processing", "approved"]
+          "description": "Screenshot of the Fawran payment"
         },
         "visaDoc": {
           "type": "string",
-          "description": "Official issued visa document or data uploaded by staff"
+          "description": "Official issued visa document uploaded by staff"
         },
         "visaNumber": {
           "type": "string",
           "description": "Assigned visa reference number"
         },
-        "staffNotes": {
+        "checkInDate": {
           "type": "string",
-          "description": "Notes from the visa processing team"
+          "description": "Check-in date (for hotel bookings)"
         },
-        "createdAt": {
+        "checkOutDate": {
           "type": "string",
-          "description": "Timestamp when the application was created"
+          "description": "Check-out date (for hotel bookings)"
         },
-        "updatedAt": {
+        "numberOfRooms": {
+          "type": "number",
+          "description": "Number of hotel rooms requested"
+        },
+        "numberOfGuests": {
+          "type": "number",
+          "description": "Number of guests"
+        },
+        "hotelCategory": {
           "type": "string",
-          "description": "Timestamp when the application was last updated"
+          "description": "Hotel star category / preference"
+        },
+        "budget": {
+          "type": "string",
+          "description": "Approximate budget specified by client"
+        },
+        "customerNotes": {
+          "type": "string",
+          "description": "Customer special requests / notes for hotel"
+        },
+        "hotelOfferDoc": {
+          "type": "string",
+          "description": "Hotel voucher/confirmation document uploaded by staff"
+        },
+        "hotelConfirmationNumber": {
+          "type": "string",
+          "description": "Hotel booking confirmation or voucher number"
         }
       },
       "required": [
         "applicantName",
         "phone",
-        "age",
-        "priceQar",
-        "nationality",
-        "countryOfResidence",
-        "destinationId",
         "status",
         "createdAt"
       ]
@@ -127,7 +163,7 @@
   "firestore": {
     "/orders/{orderId}": {
       "schema": "VisaOrder",
-      "description": "Collection of all submitted visa application orders and their real-time fulfillment statuses"
+      "description": "Collection of all submitted visa application and hotel booking orders"
     }
   }
 }
