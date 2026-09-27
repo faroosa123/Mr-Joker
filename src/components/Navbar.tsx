@@ -23,19 +23,19 @@ export const Navbar: React.FC<NavbarProps> = ({
 
   return (
     <header className="sticky top-0 z-40 bg-white/95 backdrop-blur-md border-b border-slate-100 shadow-[0_2px_15px_-3px_rgba(0,0,0,0.03)]">
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-20 flex items-center justify-between gap-4">
+      <div className="max-w-7xl mx-auto px-3 sm:px-6 lg:px-8 h-16 sm:h-20 flex items-center justify-between gap-2 sm:gap-4">
         {/* Brand / Logo (Pure Logo, No Shape Box, Pristine Alignment) */}
         <button
           type="button"
           onClick={() => onChangeView('home')}
-          className="flex items-center gap-3 text-left rtl:text-right cursor-pointer group active:scale-[0.98] transition-transform"
+          className="flex items-center gap-2 sm:gap-3 text-left rtl:text-right cursor-pointer group active:scale-[0.98] transition-transform min-w-0"
         >
-          <MrJokerLogo className="w-9 h-9 sm:w-10 sm:h-10 transition-transform group-hover:scale-105 drop-shadow-2xs" />
-          <div>
-            <div className="font-extrabold text-slate-950 tracking-tight leading-tight text-base sm:text-lg group-hover:text-slate-800 transition-colors">
+          <MrJokerLogo className="w-8 h-8 sm:w-10 sm:h-10 shrink-0 transition-transform group-hover:scale-105 drop-shadow-2xs" />
+          <div className="min-w-0">
+            <div className="font-extrabold text-slate-950 tracking-tight leading-tight text-sm sm:text-lg group-hover:text-slate-800 transition-colors truncate">
               {isAr ? COMPANY_DETAILS.nameAr : COMPANY_DETAILS.nameEn}
             </div>
-            <div className="text-[11px] text-slate-500 font-semibold mt-0.5">
+            <div className="text-[10px] sm:text-[11px] text-slate-500 font-semibold mt-0.5 truncate">
               {isAr ? 'إزدان مول الغرافة، قطر' : 'Ezdan Mall Al Gharafa, Qatar'}
             </div>
           </div>

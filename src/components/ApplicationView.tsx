@@ -263,29 +263,29 @@ export const ApplicationView: React.FC<ApplicationViewProps> = ({
         </div>
       </div>
 
-      {/* 4-Level Stepper Header - Clean Solid Design */}
-      <div className="bg-white border border-slate-200 rounded-[24px] p-3 sm:p-4 mb-6 shadow-2xs">
-        <div className="grid grid-cols-4 gap-2">
+      {/* 4-Level Stepper Header - Responsive on Mobile, Tablet & Desktop */}
+      <div className="bg-white border border-slate-200 rounded-[24px] p-2 sm:p-4 mb-6 shadow-2xs overflow-hidden">
+        <div className="grid grid-cols-4 gap-1 sm:gap-2">
           {/* Level 1 */}
           <button
             type="button"
             onClick={() => setCurrentLevel(1)}
-            className={`flex flex-col sm:flex-row items-center sm:items-start gap-2.5 p-2.5 rounded-[20px] text-center sm:text-left rtl:sm:text-right cursor-pointer transition-all active:scale-[0.98] ${
+            className={`flex flex-col sm:flex-row items-center sm:items-start gap-1.5 sm:gap-2.5 p-2 sm:p-2.5 rounded-[16px] sm:rounded-[20px] text-center sm:text-left rtl:sm:text-right cursor-pointer transition-all active:scale-[0.98] ${
               currentLevel === 1 ? 'bg-slate-100 font-black' : 'hover:bg-slate-50 font-bold'
             }`}
           >
             <div
-              className={`w-8 h-8 rounded-[14px] flex items-center justify-center text-xs font-black shrink-0 ${
+              className={`w-7 h-7 sm:w-8 sm:h-8 rounded-[12px] sm:rounded-[14px] flex items-center justify-center text-xs font-black shrink-0 ${
                 currentLevel >= 1 ? 'bg-slate-950 text-white' : 'bg-slate-200 text-slate-600'
               }`}
             >
               1
             </div>
-            <div>
-              <div className="text-[10px] font-black text-slate-400 uppercase tracking-widest">
-                {isAr ? 'المستوى 1' : 'Level 1'}
+            <div className="min-w-0">
+              <div className="text-[9px] sm:text-[10px] font-black text-slate-400 uppercase tracking-wider truncate">
+                {isAr ? 'مستوى 1' : 'Level 1'}
               </div>
-              <div className="text-xs font-extrabold text-slate-950 hidden sm:block">
+              <div className="text-[11px] sm:text-xs font-extrabold text-slate-950 truncate">
                 {isAr ? 'الوجهة' : 'Destination'}
               </div>
             </div>
@@ -295,22 +295,22 @@ export const ApplicationView: React.FC<ApplicationViewProps> = ({
           <button
             type="button"
             onClick={() => setCurrentLevel(2)}
-            className={`flex flex-col sm:flex-row items-center sm:items-start gap-2.5 p-2.5 rounded-[20px] text-center sm:text-left rtl:sm:text-right cursor-pointer transition-all active:scale-[0.98] ${
+            className={`flex flex-col sm:flex-row items-center sm:items-start gap-1.5 sm:gap-2.5 p-2 sm:p-2.5 rounded-[16px] sm:rounded-[20px] text-center sm:text-left rtl:sm:text-right cursor-pointer transition-all active:scale-[0.98] ${
               currentLevel === 2 ? 'bg-slate-100 font-black' : 'hover:bg-slate-50 font-bold'
             }`}
           >
             <div
-              className={`w-8 h-8 rounded-[14px] flex items-center justify-center text-xs font-black shrink-0 ${
+              className={`w-7 h-7 sm:w-8 sm:h-8 rounded-[12px] sm:rounded-[14px] flex items-center justify-center text-xs font-black shrink-0 ${
                 currentLevel >= 2 ? 'bg-slate-950 text-white' : 'bg-slate-200 text-slate-600'
               }`}
             >
               2
             </div>
-            <div>
-              <div className="text-[10px] font-black text-slate-400 uppercase tracking-widest">
-                {isAr ? 'المستوى 2' : 'Level 2'}
+            <div className="min-w-0">
+              <div className="text-[9px] sm:text-[10px] font-black text-slate-400 uppercase tracking-wider truncate">
+                {isAr ? 'مستوى 2' : 'Level 2'}
               </div>
-              <div className="text-xs font-extrabold text-slate-950 hidden sm:block">
+              <div className="text-[11px] sm:text-xs font-extrabold text-slate-950 truncate">
                 {isAr ? 'البيانات' : 'Personal Info'}
               </div>
             </div>
@@ -322,22 +322,22 @@ export const ApplicationView: React.FC<ApplicationViewProps> = ({
             onClick={() => {
               if (applicantName.trim()) setCurrentLevel(3);
             }}
-            className={`flex flex-col sm:flex-row items-center sm:items-start gap-2.5 p-2.5 rounded-[20px] text-center sm:text-left rtl:sm:text-right cursor-pointer transition-all active:scale-[0.98] ${
+            className={`flex flex-col sm:flex-row items-center sm:items-start gap-1.5 sm:gap-2.5 p-2 sm:p-2.5 rounded-[16px] sm:rounded-[20px] text-center sm:text-left rtl:sm:text-right cursor-pointer transition-all active:scale-[0.98] ${
               currentLevel === 3 ? 'bg-slate-100 font-black' : 'hover:bg-slate-50 font-bold'
             }`}
           >
             <div
-              className={`w-8 h-8 rounded-[14px] flex items-center justify-center text-xs font-black shrink-0 ${
+              className={`w-7 h-7 sm:w-8 sm:h-8 rounded-[12px] sm:rounded-[14px] flex items-center justify-center text-xs font-black shrink-0 ${
                 currentLevel >= 3 ? 'bg-slate-950 text-white' : 'bg-slate-200 text-slate-600'
               }`}
             >
               3
             </div>
-            <div>
-              <div className="text-[10px] font-black text-slate-400 uppercase tracking-widest">
-                {isAr ? 'المستوى 3' : 'Level 3'}
+            <div className="min-w-0">
+              <div className="text-[9px] sm:text-[10px] font-black text-slate-400 uppercase tracking-wider truncate">
+                {isAr ? 'مستوى 3' : 'Level 3'}
               </div>
-              <div className="text-xs font-extrabold text-slate-950 hidden sm:block">
+              <div className="text-[11px] sm:text-xs font-extrabold text-slate-950 truncate">
                 {isAr ? 'المستندات' : 'Documents'}
               </div>
             </div>
@@ -349,22 +349,22 @@ export const ApplicationView: React.FC<ApplicationViewProps> = ({
             onClick={() => {
               if (passportDoc && qidDoc && photoDoc) setCurrentLevel(4);
             }}
-            className={`flex flex-col sm:flex-row items-center sm:items-start gap-2.5 p-2.5 rounded-[20px] text-center sm:text-left rtl:sm:text-right cursor-pointer transition-all active:scale-[0.98] ${
+            className={`flex flex-col sm:flex-row items-center sm:items-start gap-1.5 sm:gap-2.5 p-2 sm:p-2.5 rounded-[16px] sm:rounded-[20px] text-center sm:text-left rtl:sm:text-right cursor-pointer transition-all active:scale-[0.98] ${
               currentLevel === 4 ? 'bg-slate-100 font-black' : 'hover:bg-slate-50 font-bold'
             }`}
           >
             <div
-              className={`w-8 h-8 rounded-[14px] flex items-center justify-center text-xs font-black shrink-0 ${
+              className={`w-7 h-7 sm:w-8 sm:h-8 rounded-[12px] sm:rounded-[14px] flex items-center justify-center text-xs font-black shrink-0 ${
                 currentLevel >= 4 ? 'bg-slate-950 text-white' : 'bg-slate-200 text-slate-600'
               }`}
             >
               4
             </div>
-            <div>
-              <div className="text-[10px] font-black text-slate-400 uppercase tracking-widest">
-                {isAr ? 'المستوى 4' : 'Level 4'}
+            <div className="min-w-0">
+              <div className="text-[9px] sm:text-[10px] font-black text-slate-400 uppercase tracking-wider truncate">
+                {isAr ? 'مستوى 4' : 'Level 4'}
               </div>
-              <div className="text-xs font-extrabold text-slate-950 hidden sm:block">
+              <div className="text-[11px] sm:text-xs font-extrabold text-slate-950 truncate">
                 {isAr ? 'الدفع' : 'Payment'}
               </div>
             </div>
@@ -928,7 +928,7 @@ export const ApplicationView: React.FC<ApplicationViewProps> = ({
             </div>
 
             <div className="space-y-3">
-              <div className="flex items-center justify-between p-4 bg-slate-50 rounded-[22px] border-2 border-slate-200/90">
+              <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 p-4 bg-slate-50 rounded-[22px] border-2 border-slate-200/90">
                 <div>
                   <div className="text-xs text-slate-500 font-bold">
                     {isAr ? 'رقم حساب فوران / المعرّف (Fawran Alias)' : 'Fawran Identifier / Alias'}
@@ -941,7 +941,7 @@ export const ApplicationView: React.FC<ApplicationViewProps> = ({
                 <button
                   type="button"
                   onClick={handleCopyFawran}
-                  className="flex items-center gap-2 px-4 py-2.5 rounded-[16px] bg-white border-2 border-slate-300 text-slate-900 hover:bg-slate-100 text-xs font-black transition-all cursor-pointer shadow-xs active:scale-[0.98]"
+                  className="self-start sm:self-auto flex items-center justify-center gap-2 px-4 py-2.5 rounded-[16px] bg-white border-2 border-slate-300 text-slate-900 hover:bg-slate-100 text-xs font-black transition-all cursor-pointer shadow-xs active:scale-[0.98]"
                 >
                   {copiedFawran ? (
                     <>
